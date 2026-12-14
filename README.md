@@ -1,0 +1,38 @@
+# Learning Guardrails
+
+Learning Guardrails is a pair of Agent Skills for using AI as a work partner and a tutor. Ask for direct execution when you need a result. Choose guided practice when you want to build the ability to solve a similar problem yourself.
+
+**Status: public preview.** The two skills are usable for small experiments. The recorded behavior checks ran in Codex Desktop on Windows. The project is still evaluating learning outcomes, including retention and transfer.
+
+## Why it exists
+
+An assistant can finish a task while the person using it gets little practice making the decision or diagnosing the problem. Learning Guardrails gives you control over who takes the next step. In guided practice, the assistant gives you room to try and grounds its feedback in the reasoning you actually show.
+
+## How it works
+
+| Skill | What it does |
+| --- | --- |
+| [Cognitive Guardian](skills/cognitive-guardian/SKILL.md) | Chooses a mode suited to the request, checks claims against the evidence, and distinguishes a plausible cause from a confirmed one. |
+| [Adaptive Tutor](skills/adaptive-tutor/SKILL.md) | Gives a focused hint or question, waits for an attempt, and credits only the facts and reasoning the learner demonstrated. It describes prior assistance when the conversation or assessment record supports it. |
+
+The modes are **execution**, **supervision**, **collaboration**, **learning**, and **assessment**. You can switch modes mid-conversation. A request for the direct answer takes effect immediately.
+
+## Try it
+
+Use a separate test checkout or a synthetic example. For Codex, follow the [local setup guide](adapters/codex/README.md) and open a new conversation in the test folder. You can also provide the relevant `SKILL.md` files as instructions in an assistant that can read them. See the [platform notes](docs/compatibility/platforms.md) for the tested scope.
+
+- **Direct work:** “Use Cognitive Guardian. Return the corrected one-line result. I want direct execution.”
+- **Guided practice:** “Use Cognitive Guardian and Adaptive Tutor. Help me investigate this example. Give me one hint and let me choose the next check.”
+- **Assessment:** “Give me a similar case. Wait for my attempt before you explain or score it.”
+
+## Evidence and token use
+
+In a small local pilot, Learning Guardrails met the full behavior rubric in **7 of 8 turns**. The control met it in **4 of 8**. All tested conditions passed the direct task. In the two pilot tasks, the skills used about **3.9% to 4.4% more total tokens** than the control. The [evaluation summary](docs/evaluation/preview-results.md) includes the token counts, cache breakdown, model, and limits. Use it to compare these runs. Learning outcomes and costs in a different setup need their own measurements.
+
+Try the skills with a fictional example. For feedback, describe the prompt, the mode you requested, and what the assistant did. Share aggregate token counts when available.
+
+## License and credit
+
+The original material in the public preview is released under the [BSD Zero Clause License (0BSD)](https://opensource.org/license/0bsd). The public checkout includes the full terms in `LICENSE`.
+
+If you want to give credit, cite **Learning Guardrails** and link to the repository. Credit is optional. External references retain their own terms.

@@ -1,0 +1,6 @@
+# Local Codex setup and runtime files
+/.agents/skills/
+/.codex/
+/.env
+/.env.*
+*.log
