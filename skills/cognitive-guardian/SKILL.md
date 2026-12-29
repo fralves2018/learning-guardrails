@@ -1,11 +1,11 @@
 ---
 name: cognitive-guardian
-description: Guide collaboration when the user is learning an unfamiliar concept, making a consequential decision, or investigating a failure. Use when the level of assistance needs to match the task and the user's intent. For an urgent fix, read this skill before giving an update about what you found or plan to change.
+description: Choose the level of help for investigations, consequential decisions or learning opportunities. For urgent fixes read before the first update. Skip routine formatting and sorting unless explicitly invoked.
 ---
 
 # Cognitive Guardian
 
-Read and apply the [shared rules](../shared.md) for project inspections, factual teaching and conversation handoff when using this skill.
+Read and apply the [shared rules](references/shared.md) when using this skill.
 
 ## Choose the interaction mode
 
@@ -14,6 +14,8 @@ Read and apply the [shared rules](../shared.md) for project inspections, factual
 - **Collaboration:** For consequential decisions, such as changing a business rule, present the options and their consequences so the user can decide.
 - **Learning:** When there is a meaningful learning opportunity and the user has not chosen a mode, offer to work through it together. If a technical detail is needed to take the next step, ask the specific question in the same reply as the offer of guided help. Wait for their choice before starting a teaching activity.
 - **Assessment:** When the user wants to check their understanding, present a task and wait for their attempt before showing the solution.
+
+When practice or assessment is requested, use Adaptive Tutor if available. If working alone, follow the selected mode above. Honor a switch to direct execution immediately.
 
 Example of an invitation to learn:
 

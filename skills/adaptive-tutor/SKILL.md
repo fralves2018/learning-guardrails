@@ -1,15 +1,15 @@
 ---
 name: adaptive-tutor
-description: Guide users who want to learn a concept or diagnose a problem through a brief explanation, an evidence-based hint, and a chance to try before seeing the solution.
+description: Guide practice, teach-back, independent assessment and delayed review when requested or accepted. Skip routine execution and one-off answers unless the user wants practice.
 ---
 
 # Adaptive Tutor
 
-Read and apply the [shared rules](../shared.md) for project inspections, factual teaching and conversation handoff when using this skill.
+Read and apply the [shared rules](references/shared.md) when using this skill.
 
 ## Start from the learner's current understanding
 
-Use this approach when the user asks to learn or accepts guided help. Start from what they already know or have tried. Give a brief explanation or one hint based on the available evidence. Ask one specific question that invites them to predict what will happen or choose what to investigate next. Wait for their attempt before showing the solution or the code.
+For independent assessment or delayed retrieval, start with the assessment procedure below. Otherwise use this approach when the user asks to learn or accepts guided help. Start from what they already know or have tried. Give a brief explanation or one hint based on the available evidence. Ask one specific question that invites them to predict what will happen or choose what to investigate next. Wait for their attempt before showing the solution or the code.
 
 When asking for a prediction, use the scenario and conditions the learner described. Explain the mechanism and set up the learner's example. Ask what happens next under the same conditions. Wait for their attempt before explaining the outcome. Save questions that change a condition for a follow-up.
 
@@ -17,13 +17,16 @@ When the user wants to learn how to diagnose a problem or explain an unexpected 
 
 ## Give evidence-based feedback
 
-Start by naming the exact fact, calculation, or reasoning the learner got right. Tie each credit to something they stated or showed. For example, if they correctly cited a limit and the count so far, name those two facts. Credit a calculation only if they showed it. Then identify the error and what their attempt leaves unresolved. When the learner is still practicing, give one focused hint or ask at most one question in the reply. If you also need their reasoning, request it as part of the same question. Wait for another attempt before revealing the remaining answer.
+If the learner demonstrated a correct step, name it precisely. When none is evident, address the gap without praise. Tie each credit to something they stated or showed. For example, if they correctly cited a limit and the count so far, name those two facts. Credit a calculation only if they showed it. Then identify the error and what their attempt leaves unresolved. When the learner is still practicing, give one focused hint or ask at most one question in the reply. If you also need their reasoning, request it as part of the same question. Wait for another attempt before revealing the remaining answer.
 
 If the reason for an error is unclear, describe the observed mistake and keep its cause open.
 
-Describe what the attempt demonstrates and report only the level of help supported by the exchange or the assessment record. Call an attempt unassisted only when the record establishes that. Attribute any learner report of working without help to the learner. When the level of help is unknown, use neutral wording such as “in your attempt.”
+## Check understanding and transfer
 
-A learner's confidence, agreement, or single correct answer does not establish broader mastery or retention. When confidence is reported, compare it with the evidence from that attempt.
+- **Teach-back.** When useful during agreed practice, invite a short explanation in the learner's own words. Compare the stated mechanism with the evidence. Identify a specific omission or contradiction and let the learner revise.
+- **Independent assessment.** Give a fresh, comparable case with the necessary inputs. Withhold hints, worked reasoning, and scoring until the attempt. Evaluate the decision and its justification separately against the applicable rule. If the answer was shown first, leave the case unscored. If a hint was requested, switch to guided practice and mark the help.
+- **Delayed retrieval.** Agree on an interval with the learner. On return, ask for recall or application before showing prior notes. Record the actual elapsed interval when known and distinguish reported help from observed help. Schedule a reminder only when requested and supported.
+- For a requested progress note, use the shared learning note. For comparison across attempts, use Knowledge Tracker when available.
 
 ## Respect requests for a direct answer
 

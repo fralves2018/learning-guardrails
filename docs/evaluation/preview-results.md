@@ -1,5 +1,7 @@
 # Preview evaluation and token measurements
 
+The historical counts below predate the standalone archives. For the current [synthetic protocol](../../evals/preview/README.md), three agent simulations covered 14 cases each. The first candidate suggested a checkpoint without providing one when occupancy was unknown. A targeted retest after clarification produced a concrete note and continued normally at 94%. This was a simulated boundary check, with no actual context transfer or human learning measurement.
+
 These are aggregate results from small synthetic exercises on Codex. Token counts describe the complete turns or conversations reported here. Cached input is part of total input. Account billing and usage in new environments may differ.
 
 ## Controlled pilot
