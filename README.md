@@ -23,7 +23,7 @@ During long sessions, the first measured context occupancy of 95% or more trigge
 
 ## Try it
 
-Use a separate test checkout or a synthetic example. For Codex, follow the [local setup guide](adapters/codex/README.md) and open a new conversation in the test folder. You can also provide the relevant `SKILL.md` files as instructions in an assistant that can read them. See the [platform notes](docs/compatibility/platforms.md) for the tested scope.
+Use a separate test checkout or a synthetic example. For Codex, follow the [local setup guide](adapters/codex/README.md) and open a new conversation in the test folder. You can also provide either `SKILL.md` together with the [shared rules](skills/shared.md) as instructions in an assistant that can read them. See the [platform notes](docs/compatibility/platforms.md) for the tested scope.
 
 - **Direct work:** “Use Cognitive Guardian. Return the corrected one-line result. I want direct execution.”
 - **Guided practice:** “Use Cognitive Guardian and Adaptive Tutor. Help me investigate this example. Give me one hint and let me choose the next check.”
