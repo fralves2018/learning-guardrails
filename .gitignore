@@ -1,8 +1,13 @@
 # Local Codex setup and runtime files
 /.agents/skills/
 /.codex/
-/.env
-/.env.*
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.bundle
 *.log
 /dist/
 /.claude/skills/
