@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Expanded Cognitive Guardian’s description to cover failures, proposed causes and requests to confirm a diagnosis or conclusion. Regenerated the affected prompts.
+- Updated all four plugin manifests to 0.1.1 so cached Claude Code installations can receive the change.
+
 ## Unreleased
 
 - Added seven generated text prompts, one archive for text clients, client-specific guides and checks for stale files, links and independent use.

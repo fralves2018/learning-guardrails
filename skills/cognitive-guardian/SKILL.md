@@ -1,6 +1,6 @@
 ---
 name: cognitive-guardian
-description: Choose the level of help for investigations, consequential decisions or learning opportunities. For urgent fixes read before the first update. Skip routine formatting and sorting unless explicitly invoked.
+description: Check a claim, proposed cause or diagnosis against the evidence before agreeing or fixing. Use for failures, investigations, requests to confirm a conclusion, consequential decisions and choosing the level of help. For urgent fixes read before the first update. Skip routine formatting and sorting unless explicitly invoked.
 ---
 
 # Cognitive Guardian
