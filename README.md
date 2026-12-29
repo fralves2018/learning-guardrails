@@ -17,6 +17,10 @@ An assistant can finish a task while the person using it gets little practice ma
 
 The modes are **execution**, **supervision**, **collaboration**, **learning**, and **assessment**. You can switch modes mid-conversation. A request for the direct answer takes effect immediately.
 
+When the assistant teaches a factual point, it cites at least two independent sources when available. It flags and cites a single source, and withholds a point it cannot substantiate. When reporting what a particular file or run shows, the assistant cites that artifact. It checks a proposed cause against the implementation and observed behavior.
+
+During long sessions, the first measured context occupancy of 95% or more triggers a checkpoint and a visible notice before the move to a fresh conversation. On hosts without automatic handoff, the user receives the checkpoint to resume manually.
+
 ## Try it
 
 Use a separate test checkout or a synthetic example. For Codex, follow the [local setup guide](adapters/codex/README.md) and open a new conversation in the test folder. You can also provide the relevant `SKILL.md` files as instructions in an assistant that can read them. See the [platform notes](docs/compatibility/platforms.md) for the tested scope.
