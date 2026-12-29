@@ -1,5 +1,7 @@
 # Learning Guardrails
 
+**English** · [Português (Brasil)](translations/pt-BR/README.md)
+
 **Choose what to delegate to AI and what to practice yourself.**
 
 Learning Guardrails brings four portable [Agent Skills](https://agentskills.io/what-are-skills) to everyday work. Get a direct answer, ask for a hint, or test your judgment on a fresh problem.

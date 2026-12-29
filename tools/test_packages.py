@@ -38,11 +38,17 @@ class Distribution(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.repo = Path(temp.name) / "preview"
         for pattern in ("*.md", "LICENSE", "tools/*.py", "skills/**/*.md", "prompts/*.*",
+                        "translations/pt-BR/README.md", "translations/pt-BR/.co-op-translator.json",
                         "docs/**/*.md", "adapters/**/*.md", "evals/preview/*.*"):
             for src in ROOT.glob(pattern):
                 target = self.repo / src.relative_to(ROOT)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 copyfile(src, target)
+
+    def test_stale_translation(self):
+        with (self.repo / "README.md").open("a", encoding="utf8") as source:
+            source.write("\nNew section\n")
+        self.assertIn("Refresh the pt-BR README", self.run_check(expected=False))
 
     def run_check(self, *args, expected=True):
         result = subprocess.run([sys.executable, "tools/check.py", *args],

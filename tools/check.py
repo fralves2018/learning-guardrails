@@ -1,5 +1,7 @@
 """Build or check portable skills with Python 3.10+ and no dependencies."""
 import argparse
+import hashlib
+import json
 import re
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
@@ -73,7 +75,16 @@ def main():
                 f"{filename} missing or stale. Run python tools/check.py --generate")
     require({p.name for p in folder.glob("*.txt")} == set(prompts), "Unexpected prompt file")
     cases = check_cases()
-    for doc in ("README.md", "AGENTS.md", "prompts/README.md",
+    translation = "translations/pt-BR/README.md"
+    metadata = json.loads(read((ROOT / translation).with_name(".co-op-translator.json")))
+    source = ROOT / "README.md"
+    require(hashlib.sha256(source.read_bytes()).hexdigest() == metadata["README.md"]["original_hash"],
+            "Refresh the pt-BR README with Co-op Translator")
+    def commands(path):
+        return re.findall(r"^```.*?^```$", read(path), re.M | re.S)
+
+    require(commands(source) == commands(ROOT / translation), "Translated README commands differ")
+    for doc in ("README.md", translation, "AGENTS.md", "prompts/README.md",
                 *(f"adapters/{host}/README.md" for host in
                   ("codex", "claude", "chatgpt", "gemini", "copilot", "local")),
                 "docs/compatibility/platforms.md",
