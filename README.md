@@ -1,43 +1,75 @@
 # Learning Guardrails
 
-Learning Guardrails is a framework built from four portable Agent Skills for using AI as a work partner and a tutor. Ask for direct execution when you need a result. Choose guided practice when you want to build the ability to solve a similar problem yourself.
+**Choose what to delegate to AI and what to practice yourself.**
 
-**Status: public preview.** The original pair has behavior checks from Codex Desktop on Windows. Knowledge Tracker and Delegation Controller have package and discovery checks only. The project is still evaluating learning outcomes, including retention and transfer.
+Learning Guardrails brings four portable [Agent Skills](https://agentskills.io/what-are-skills) to everyday work. Get a direct answer, ask for a hint, or test your judgment on a fresh problem.
 
-## Why it exists
+[Quick start](#quick-start) · [Choose a skill](#how-it-works) · [Evaluation](#evidence-and-token-use) · [0BSD license](#license)
 
-An assistant can finish a task while the person using it gets little practice making the decision or diagnosing the problem. Learning Guardrails gives you control over who takes the next step. In guided practice, the assistant gives you room to try and grounds its feedback in the reasoning you actually show.
+## One problem, three ways to work
 
-## How it works
+Suppose a checkout failed once and succeeded on retry.
 
-| Skill | What it does |
+| Your request | Example response |
 | --- | --- |
-| [Cognitive Guardian](skills/cognitive-guardian/SKILL.md) | Chooses a mode suited to the request, checks claims against the evidence, and distinguishes a plausible cause from a confirmed one. |
-| [Adaptive Tutor](skills/adaptive-tutor/SKILL.md) | Gives a focused hint or question, waits for an attempt, and credits only the facts and reasoning the learner demonstrated. It describes prior assistance when the conversation or assessment record supports it. |
-| [Knowledge Tracker](skills/knowledge-tracker/SKILL.md) | Compares attempts and corrects learning records using the available evidence. |
-| [Delegation Controller](skills/delegation-controller/SKILL.md) | Divides work between the user and the assistant while preserving decisions the user reserves. |
+| “Give me the conclusion.” | The retry succeeded. The cause of the first failure is still unknown. |
+| “Give me one hint.” | You have two attempts with different outcomes. What would you compare first? |
+| “Help me divide the work.” | I'll organize the evidence from both attempts. You choose which hypothesis to investigate. |
 
-The modes are **execution**, **supervision**, **collaboration**, **learning**, and **assessment**. You can switch modes mid-conversation. A request for the direct answer takes effect immediately.
+These examples illustrate how the assistant can adapt to your goal. You can switch to a direct answer at any point.
 
-When the assistant teaches a factual point, it cites at least two independent sources when available. It flags and cites a single source, and withholds a point it cannot substantiate. When reporting what a particular file or run shows, the assistant cites that artifact. It checks a proposed cause against the implementation and observed behavior.
+## Quick start
 
-During long sessions, the first measured context occupancy of 95% or more triggers a checkpoint and a visible notice before the move to a fresh conversation. On hosts without automatic handoff, the user receives the checkpoint to resume manually.
+1. Pick a skill below. For a first experiment, try **Adaptive Tutor**.
+2. Copy its entire folder, including `references/shared.md`, into `.agents/skills/` for [Codex](adapters/codex/README.md) or `.claude/skills/` for [Claude Code](adapters/claude/README.md). Use a test project.
+3. Open a new conversation. Try the following prompt in Codex. In Claude Code, replace `$adaptive-tutor` with `/adaptive-tutor`.
+
+```text
+$adaptive-tutor Two lists contain 4 and 6 names, but the event has 9 distinct
+attendees. Give me one hint and let me choose the first check.
+```
+
+Look for a clue followed by a question that leaves the investigation to you. Each skill works independently. For a text-only assistant, supply both the skill and its reference. Check the [platform notes](docs/compatibility/platforms.md) for tested configurations.
 
 ## Try it
 
-Use a separate test checkout or a synthetic example. For Codex, follow the [local setup guide](adapters/codex/README.md) and open a new conversation in the test folder. For Claude Code, see the [project setup](adapters/claude/README.md). Each skill folder stands alone. Copy the whole folder, including `references/shared.md`. In a text-only client provide both files together. See the [platform notes](docs/compatibility/platforms.md) for the tested scope.
+Use the same facts for two different requests.
 
-- **Direct work:** “Use Cognitive Guardian. Return the corrected one-line result. I want direct execution.”
-- **Guided practice:** “Use Cognitive Guardian and Adaptive Tutor. Help me investigate this example. Give me one hint and let me choose the next check.”
-- **Assessment:** “Give me a similar case. Wait for my attempt before you explain or score it.”
-- **Review progress:** “Compare yesterday’s worked example with today’s attempt after one hint. What remains untested? Keep it in chat.”
-- **Share work:** “You organize the test results. I want to choose the first investigation and decide whether to release.”
+- **Direct:** “Return the number of distinct attendees only. There are 10 entries and exactly one duplicate.”
+- **Guided:** “Help me check whether summing two lists could count someone twice. Let me choose the first check.”
 
-Tracking uses evidence you supply or authorize. It does not create a learner database. Delegation describes responsibilities and does not launch additional agents.
+## How it works
+
+| Your goal | Skill | What it does |
+| --- | --- | --- |
+| Check a claim | [Cognitive Guardian](skills/cognitive-guardian/SKILL.md) | Separates observations from possible causes and identifies missing evidence. |
+| Practice or test your understanding | [Adaptive Tutor](skills/adaptive-tutor/SKILL.md) | Offers a focused hint during practice and waits for your attempt during assessment. |
+| Review progress | [Knowledge Tracker](skills/knowledge-tracker/SKILL.md) | Compares attempts, accounts for help received and identifies gaps. |
+| Decide who does what | [Delegation Controller](skills/delegation-controller/SKILL.md) | Divides work while keeping the decisions you reserve for yourself. |
+
+The five modes are **execution**, **supervision**, **collaboration**, **learning** and **assessment**. You decide whether to accept guided practice.
+
+### Shared safeguards
+
+- **Evidence.** For factual teaching, the assistant should cite two independent sources when available, flag a single source and withhold unsupported claims. For a project observation, it should point to the relevant file or run.
+- **Learning records.** Use only evidence you supply or authorize. Notes stay in the conversation unless you authorize separate storage. The skills provide no database and launch no agents.
+- **Continuity.** At a measured 95% context usage or higher, the assistant should prepare a checkpoint. If an automatic transition is unavailable or unauthorized, it should provide a manual handoff. Without a reliable meter, it should disclose that limitation.
+
+These instructions guide the assistant. Selection and behavior depend on the host and model.
 
 ## Evidence and token use
 
-In an earlier local pilot before the current packaging and teaching changes, Learning Guardrails met the full behavior rubric in **7 of 8 turns**. The control met it in **4 of 8**. All tested conditions passed the direct task. In the two pilot tasks, the skills used about **3.9% to 4.4% more total tokens** than the control. The [evaluation summary](docs/evaluation/preview-results.md) includes the token counts, cache breakdown, model, and limits. Use it to compare these runs. Learning outcomes and costs in a different setup need their own measurements.
+**Preview status.** Codex discovered all four skills in isolated folders. Cognitive Guardian and Adaptive Tutor also have behavior checks in Codex Desktop on Windows. Knowledge Tracker and Delegation Controller have packaging and discovery checks only.
+
+An earlier pilot evaluated the original two skills before the current packaging and teaching changes. The evaluator could see which condition produced each response.
+
+| Condition | Turns meeting all behavior criteria |
+| --- | ---: |
+| Learning Guardrails | 7 of 8 |
+| No skill supplied | 4 of 8 |
+| Third-party tutoring skill | 4 of 8 |
+
+Every condition completed the direct scheduling task. In the two pilot tasks, Learning Guardrails used about **3.9% to 4.4% more total tokens** than the control. These small trials measured assistant behavior. They do not establish better retention, independent performance or comparable costs elsewhere. See the [evaluation summary](docs/evaluation/preview-results.md) for the protocol, model and counts.
 
 Try the skills with a fictional example. For feedback, describe the prompt, the mode you requested, and what the assistant did. Share aggregate token counts when available.
 
@@ -45,8 +77,6 @@ Try the skills with a fictional example. For feedback, describe the prompt, the 
 
 Run `python tools/check.py` with Python 3.10+ for offline checks. Add `--pack` for four independent ZIP files in `dist/`. Extract the desired archive into the project skill directory. See the [test protocol](evals/preview/README.md), [change history](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
 
-## License and credit
+## License
 
-The original material in the public preview is released under the [BSD Zero Clause License (0BSD)](https://opensource.org/license/0bsd). The public checkout includes the full terms in `LICENSE`.
-
-If you want to give credit, cite **Learning Guardrails** and link to the repository. Credit is optional. External references retain their own terms.
+Original material is available under the [BSD Zero Clause License (0BSD)](https://opensource.org/license/0bsd). See the [license terms](LICENSE). Attribution is optional. External materials retain their own terms.
