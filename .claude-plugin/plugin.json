@@ -1,0 +1,7 @@
+{
+  "name": "learning-guardrails",
+  "version": "0.1.0",
+  "author": { "name": "Learning Guardrails contributors" },
+  "description": "Four skills for evidence-based diagnosis, guided practice, learning progress and delegation.",
+  "license": "0BSD"
+}

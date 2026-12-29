@@ -1,0 +1,17 @@
+{
+  "name": "learning-guardrails-marketplace",
+  "plugins": [
+    {
+      "name": "learning-guardrails",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

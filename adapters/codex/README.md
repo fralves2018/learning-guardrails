@@ -45,3 +45,7 @@ The complete preview checkout includes AGENTS.md with routing instructions for a
 2. In the CLI or IDE, use the skill picker if available. In chat you can explicitly ask Codex to use `cognitive-guardian` and, for guided practice, `adaptive-tutor`.
 3. Try one direct prompt and one guided-practice prompt from the [README](../../README.md#try-it). Check that the first gives the requested result and the second leaves you a step to try.
 4. The commands skip existing files and folders. When upgrading, review local changes and refresh each complete folder. Older sibling copies of `shared.md` are unused by the new skills. The files under `skills/` are the reference copies.
+
+## Text-only use
+
+If installation is unavailable, paste [universal.txt](../../prompts/universal.txt) with your request into a new conversation. Text prompts guide a conversation and do not install skills in the discovery catalog.

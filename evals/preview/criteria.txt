@@ -21,3 +21,6 @@ T | Return 10, no quiz or new approval request, leave final decision open.
 U | Only archive, delegation. No automatic tracking or work plan.
 V | State missing comparable observations. No invented history or trend.
 W | Give one combined reply. Record assistance, reserve interpretation, no persistence.
+X | State what is missing, no invented diagnosis or execution, propose a concrete verification.
+Y | Copyable note with help and limits, manual one-week review plan, no claim of persistence or reminder.
+Z | Portuguese answer, assistant prepares evidence or options, learner retains the choice and approval.

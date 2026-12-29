@@ -3,6 +3,7 @@ import argparse
 import re
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
+from render_prompts import render
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
@@ -51,7 +52,7 @@ def check_cases():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--generate", action="store_true", help="Refresh generated references")
+    parser.add_argument("--generate", action="store_true", help="Refresh references and portable prompts")
     parser.add_argument("--pack", action="store_true", help="Create standalone ZIPs in dist/")
     args = parser.parse_args()
     require(NAMES, "No skills found")
@@ -59,9 +60,23 @@ def main():
     require(rules.strip(), "No shared rules")
     generated = "<!-- Generated from skills/shared.md. Edit the source and regenerate. -->\n" + rules
     packages = {name: check_skill(name, generated, args.generate) for name in NAMES}
+    prompts = render(rules, {n: files[n + "/SKILL.md"] for n, files in packages.items()},
+                     read(ROOT / "AGENTS.md"))
+    folder = ROOT / "prompts"
+    if args.generate:
+        folder.mkdir(exist_ok=True)
+    for filename, text in prompts.items():
+        path = folder / filename
+        if args.generate:
+            path.write_bytes(text.encode())
+        require(path.is_file() and read(path) == text,
+                f"{filename} missing or stale. Run python tools/check.py --generate")
+    require({p.name for p in folder.glob("*.txt")} == set(prompts), "Unexpected prompt file")
     cases = check_cases()
-    for doc in ("README.md", "AGENTS.md", "adapters/codex/README.md",
-                "adapters/claude/README.md", "docs/compatibility/platforms.md",
+    for doc in ("README.md", "AGENTS.md", "prompts/README.md",
+                *(f"adapters/{host}/README.md" for host in
+                  ("codex", "claude", "chatgpt", "gemini", "copilot", "local")),
+                "docs/compatibility/platforms.md",
                 "CONTRIBUTING.md", "evals/preview/README.md", "docs/evaluation/preview-results.md"):
         path = ROOT / doc
         for url in re.findall(r"\]\(([^)]+)\)", read(path)):
@@ -77,11 +92,12 @@ def main():
     if args.pack:
         out = ROOT / "dist"
         out.mkdir(exist_ok=True)
-        for name, files in packages.items():
+        archives = {**packages, "learning-guardrails-prompts": {**prompts, "LICENSE": read(ROOT / "LICENSE")}}
+        for name, files in archives.items():
             with ZipFile(out / (name + ".zip"), "w") as archive:
                 for rel, body in files.items():
                     archive.writestr(ZipInfo(rel), body.encode())
-    print(f"OK: {len(packages)} standalone skills, matching rules, links, {cases} case definitions")
+    print(f"OK: {len(packages)} skills, {len(prompts)} prompts, matching rules, links, {cases} cases")
 
 
 if __name__ == "__main__":

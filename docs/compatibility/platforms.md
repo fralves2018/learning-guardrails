@@ -11,3 +11,7 @@ Learning Guardrails provides plain Agent Skills in `skills/<name>/SKILL.md`. Eac
 Treat discovery, correct mode selection, and quality of feedback as three separate checks. A skill appearing in a selector establishes discovery. The [evaluation summary](../evaluation/preview-results.md) distinguishes how the skill was supplied in each reported run.
 
 Host instructions and account policies still apply. Use a test checkout for the first exercise and leave host-wide settings under your control.
+
+## Portable text
+
+See the [prompt menu](../../prompts/README.md) for ChatGPT, Claude, Gemini, Copilot and local clients. DeepSeek, Grok and other instruction-following chats can be evaluated with the same plain-text protocol. No native integration or live response check is implied for these platforms. Without installation the assistant follows the supplied text within the conversation. It has no guaranteed access to tools, documents, past sessions or a context meter.

@@ -20,23 +20,59 @@ These examples illustrate how the assistant can adapt to your goal. You can swit
 
 ## Quick start
 
-1. Pick a skill below. For a first experiment, try **Adaptive Tutor**.
-2. Copy its entire folder, including `references/shared.md`, into `.agents/skills/` for [Codex](adapters/codex/README.md) or `.claude/skills/` for [Claude Code](adapters/claude/README.md). Use a test project.
-3. Open a new conversation. Try the following prompt in Codex. In Claude Code, replace `$adaptive-tutor` with `/adaptive-tutor`.
+Install the four skills from [GitHub](https://github.com/fralves2018/learning-guardrails) using **one method per client**. You need read access to the repository. Private repositories require an authenticated Git client. Skip manual copies if you install the plugin.
 
-```text
-$adaptive-tutor Two lists contain 4 and 6 names, but the event has 9 distinct
-attendees. Give me one hint and let me choose the first check.
+### Codex CLI
+
+Run in a terminal with a version of Codex that supports plugin marketplaces.
+
+```sh
+codex plugin marketplace add fralves2018/learning-guardrails
+codex plugin add learning-guardrails@learning-guardrails-marketplace
 ```
 
-Look for a clue followed by a question that leaves the investigation to you. Each skill works independently. For a text-only assistant, supply both the skill and its reference. Check the [platform notes](docs/compatibility/platforms.md) for tested configurations.
+### Claude Code
+
+Run these commands inside Claude Code.
+
+```text
+/plugin marketplace add fralves2018/learning-guardrails
+/plugin install learning-guardrails@learning-guardrails-marketplace
+```
+
+### GitHub Copilot CLI
+
+```sh
+copilot plugin install fralves2018/learning-guardrails
+```
+
+### Gemini CLI
+
+```sh
+gemini extensions install https://github.com/fralves2018/learning-guardrails
+```
+
+### Other clients supporting Agent Skills
+
+Use the [Skills CLI](https://github.com/vercel-labs/skills) to list the skills first. The second command installs at user scope for the agents you select. Omit `--global` for project scope.
+
+```sh
+npx skills add fralves2018/learning-guardrails --list
+npx skills add fralves2018/learning-guardrails --global --skill '*'
+```
+
+### Chat without a plugin installer
+
+Paste [universal.txt](prompts/universal.txt) in a new chat and append your task. See the [prompt menu](prompts/README.md) for compact, system and single-role versions.
 
 ## Try it
 
-Use the same facts for two different requests.
+Start a fresh session. Check that the client lists the four skills below. Select Adaptive Tutor for guided practice. Use the same facts for two different requests.
 
 - **Direct:** “Return the number of distinct attendees only. There are 10 entries and exactly one duplicate.”
 - **Guided:** “Help me check whether summing two lists could count someone twice. Let me choose the first check.”
+
+See [platform notes](docs/compatibility/platforms.md) for tested configurations. The [Codex](adapters/codex/README.md) and [Claude Code](adapters/claude/README.md) guides also cover manual installation as a fallback.
 
 ## How it works
 
@@ -75,7 +111,11 @@ Try the skills with a fictional example. For feedback, describe the prompt, the 
 
 ## Verification and distribution
 
-Run `python tools/check.py` with Python 3.10+ for offline checks. Add `--pack` for four independent ZIP files in `dist/`. Extract the desired archive into the project skill directory. See the [test protocol](evals/preview/README.md), [change history](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
+Run `python tools/check.py` with Python 3.10+ for offline checks. Add `--pack` to build four independent skill ZIPs and `dist/learning-guardrails-prompts.zip`. Extract a skill into the project skill directory or open the text collection and copy one prompt. See the [test protocol](evals/preview/README.md), [change history](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
+
+## Plugin compatibility
+
+The [installation commands](#quick-start) all use the same four folders. The repository uses [Agent Plugins](https://agent-plugins.org/) at the root, with client metadata for [Codex](https://developers.openai.com/plugins/build/plugins), [Claude Code](https://code.claude.com/docs/en/plugin-marketplaces), [Copilot CLI](https://docs.github.com/en/copilot/reference/cli-plugin-reference) and [Gemini CLI](https://geminicli.com/docs/extensions/reference/). The repository AGENTS.md applies to work in this checkout. Plugin installation alone does not distribute that file as global instructions. Manifest checks do not verify installation or automatic selection on a client.
 
 ## License
 

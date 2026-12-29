@@ -1,0 +1,14 @@
+{
+  "name": "learning-guardrails-marketplace",
+  "metadata": { "description": "Install the four Learning Guardrails skills together." },
+  "owner": {
+    "name": "Learning Guardrails contributors"
+  },
+  "plugins": [
+    {
+      "name": "learning-guardrails",
+      "source": "./",
+      "description": "Four skills for evidence-based diagnosis, guided practice, learning progress and delegation."
+    }
+  ]
+}
